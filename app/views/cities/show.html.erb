@@ -1,0 +1,46 @@
+<h1><%= @city.name %></h1>
+
+<p><strong>Country:</strong> <%= @city.country %></p>
+
+<hr>
+
+<!-- 🌦️ WEATHER -->
+<h3>Weather</h3>
+<% @city.weathers.each do |w| %>
+  <div class="card p-2 mb-2">
+    <p>
+      🌡️ <%= w.temperature %>°C |
+      ☁️ <%= w.condition %> |
+      💧 Humidity: <%= w.humidity %>%
+    </p>
+  </div>
+<% end %>
+
+<hr>
+
+<!-- 📝 NOTES -->
+<h3>Notes</h3>
+<% @city.notes.each do |note| %>
+  <div class="card p-2 mb-2">
+    <p>📝 <%= note.content %></p>
+  </div>
+<% end %>
+
+<hr>
+
+<!-- ✅ ERB CONDITIONAL -->
+<% if @city.weathers.any? %>
+  <p class="text-success">Weather data available</p>
+<% else %>
+  <p class="text-danger">No weather data</p>
+<% end %>
+
+<hr>
+
+<!-- 🔥 MAP -->
+<h3>Location Map</h3>
+<iframe
+  class="w-100"
+  height="400"
+  src="https://maps.google.com/maps?q=<%= @city.latitude %>,<%= @city.longitude %>&z=10&output=embed">
+</iframe>
